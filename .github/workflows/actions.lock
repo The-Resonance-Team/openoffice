@@ -53,13 +53,13 @@ workflows:
         - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
     '.github/workflows/nix-eval.yml':
         - 'actions/checkout@v7.0.1'
-        - 'nixbuild/nix-quick-install-action@v34'
+        - 'nixbuild/nix-quick-install-action@v36'
     '.github/workflows/nix-hashes.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349'
         - 'actions/download-artifact@v4.3.0'
         - 'actions/upload-artifact@v4.6.2'
-        - 'nixbuild/nix-quick-install-action@v34'
+        - 'nixbuild/nix-quick-install-action@v36'
     '.github/workflows/notify-discord.yml':
         - 'sethcohen/github-releases-to-discord@v1.20.0'
     '.github/workflows/opencode.yml':
@@ -261,9 +261,9 @@ dependencies:
         commit: 'sha1-c7c53464625b32c7a7e944ae62b3e17d2b600130'
         owner_id: 5429470
         repo_id: 288487894
-    'nixbuild/nix-quick-install-action@v34':
-        ref: 'v34'
-        commit: 'sha1-2c9db80fb984ceb1bcaa77cdda3fdf8cfba92035'
+    'nixbuild/nix-quick-install-action@v36':
+        ref: 'v36'
+        commit: 'sha1-e0ea8f6061c766e5c1d927cea8be769a1c5108a9'
         owner_id: 60610456
         repo_id: 296639338
     'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6':
