@@ -20,5 +20,4 @@ concurrency:
 
 jobs:
   hygiene:
-    timeout-minutes: 15
     uses: The-Resonance-Team/.github/.github/workflows/pr-hygiene.yml@v1

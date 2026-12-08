@@ -17,7 +17,6 @@ on:
 
 jobs:
   close:
-    timeout-minutes: 15
     runs-on: ubuntu-latest
     timeout-minutes: 240
     permissions:

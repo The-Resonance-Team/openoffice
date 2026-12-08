@@ -19,7 +19,6 @@ permissions:
 
 jobs:
   release:
-    timeout-minutes: 15
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

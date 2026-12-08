@@ -14,7 +14,6 @@ permissions:
 
 jobs:
   build-push:
-    timeout-minutes: 15
     name: Build & Push (${{ matrix.app }})
     runs-on: self-hosted
     timeout-minutes: 20
@@ -58,7 +57,6 @@ jobs:
           cache-to: type=gha,mode=max
 
   deploy:
-    timeout-minutes: 15
     name: Deploy (VPS)
     needs: build-push
     runs-on: self-hosted
