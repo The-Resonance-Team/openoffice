@@ -19,6 +19,7 @@ permissions:
 
 jobs:
   unlock:
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     environment: ${{ inputs.stage }}
     steps:

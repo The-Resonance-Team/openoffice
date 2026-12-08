@@ -15,6 +15,7 @@ permissions:
 
 jobs:
   deploy:
+    timeout-minutes: 15
     if: github.repository == 'anomalyco/opencode' && (github.ref_name == 'dev' || github.ref_name == 'production')
     runs-on: ubuntu-latest
     environment: ${{ github.ref_name }}

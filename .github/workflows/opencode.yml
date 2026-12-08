@@ -11,6 +11,7 @@ on:
 
 jobs:
   review:
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -40,6 +41,7 @@ jobs:
             - Keep suggestions optional — the human decides
 
   comment:
+    timeout-minutes: 15
     if: |
       contains(github.event.comment.body, '/oc') ||
       contains(github.event.comment.body, '/opencode')

@@ -9,6 +9,7 @@ on:
 
 jobs:
   sync-locales:
+    timeout-minutes: 15
     if: false
     #if: github.actor != 'opencode-agent[bot]'
     runs-on: blacksmith-4vcpu-ubuntu-2404

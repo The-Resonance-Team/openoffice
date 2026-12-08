@@ -6,6 +6,7 @@ on:
 
 jobs:
   check-duplicates:
+    timeout-minutes: 15
     runs-on: blacksmith-4vcpu-ubuntu-2404
     permissions:
       contents: read
@@ -72,6 +73,7 @@ jobs:
           fi
 
   add-contributor-label:
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write

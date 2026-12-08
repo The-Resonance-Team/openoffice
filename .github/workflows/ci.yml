@@ -22,6 +22,7 @@ env:
 
 jobs:
   typecheck:
+    timeout-minutes: 15
     runs-on: self-hosted
     timeout-minutes: 10
     steps:
@@ -40,6 +41,7 @@ jobs:
       - run: bun run typecheck
 
   lint:
+    timeout-minutes: 15
     runs-on: self-hosted
     timeout-minutes: 10
     steps:
@@ -54,6 +56,7 @@ jobs:
       - run: bun run lint:boundaries
 
   build-web:
+    timeout-minutes: 15
     runs-on: self-hosted
     timeout-minutes: 10
     steps:
@@ -70,6 +73,7 @@ jobs:
           NEXT_PUBLIC_OPENOFFICE_SERVER_PORT: '9999'
 
   unit:
+    timeout-minutes: 15
     runs-on: self-hosted
     timeout-minutes: 15
     steps:
@@ -85,6 +89,7 @@ jobs:
       - run: bun run test
 
   coverage:
+    timeout-minutes: 15
     runs-on: self-hosted
     timeout-minutes: 15
     steps:
@@ -100,6 +105,7 @@ jobs:
       - run: bun run apps/cli/scripts/check-coverage.ts 45
 
   e2e:
+    timeout-minutes: 15
     runs-on: self-hosted
     timeout-minutes: 20
     services:

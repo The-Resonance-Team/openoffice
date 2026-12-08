@@ -33,6 +33,7 @@ permissions:
 
 jobs:
   version:
+    timeout-minutes: 15
     runs-on: blacksmith-4vcpu-ubuntu-2404
     if: github.repository == 'anomalyco/opencode'
     steps:
@@ -69,6 +70,7 @@ jobs:
       repo: ${{ steps.version.outputs.repo }}
 
   build-cli:
+    timeout-minutes: 15
     needs: version
     runs-on: blacksmith-4vcpu-ubuntu-2404
     if: github.repository == 'anomalyco/opencode'
@@ -118,6 +120,7 @@ jobs:
       version: ${{ needs.version.outputs.version }}
 
   sign-cli-windows:
+    timeout-minutes: 15
     needs:
       - build-cli
       - version
@@ -218,6 +221,7 @@ jobs:
             packages/opencode/dist/opencode-windows-x64-baseline
 
   build-electron:
+    timeout-minutes: 15
     needs:
       - version
     if: github.repository == 'anomalyco/opencode'
@@ -402,6 +406,7 @@ jobs:
           path: packages/desktop/dist/latest*.yml
 
   publish:
+    timeout-minutes: 15
     needs:
       - version
       - build-cli

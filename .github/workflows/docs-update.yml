@@ -10,6 +10,7 @@ env:
 
 jobs:
   update-docs:
+    timeout-minutes: 15
     if: github.repository == 'sst/opencode'
     runs-on: blacksmith-4vcpu-ubuntu-2404
     permissions:
