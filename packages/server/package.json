@@ -13,21 +13,21 @@
     "test": "bun test --timeout=30000"
   },
   "dependencies": {
-    "@firecrawl/anydoc": "^0.1.6",
-    "@firecrawl/pdf-inspector": "^1.12.0",
+    "@firecrawl/anydoc": "^0.2.5",
+    "@firecrawl/pdf-inspector": "^1.27.2",
     "@firecrawl/pdf-inspector-win32-x64-msvc": "^1.12.0",
     "@openoffice/core": "workspace:*",
     "@openoffice/protocol": "workspace:*",
     "@openoffice/schema": "workspace:*",
     "exceljs": "^4.4.0",
     "exiftool-vendored": "^37.0.0",
-    "hono": "^4.12.33",
-    "pdfjs-dist": "^6.2.108"
+    "hono": "^4.13.23",
+    "pdfjs-dist": "^6.5.438"
   },
   "devDependencies": {
-    "@types/bun": "^1.3.14",
+    "@types/bun": "^1.4.5",
     "typescript": "^6",
     "@typescript/native-preview": "^7.0.0-dev.20260707.2",
-    "oxlint": "^1.76.0"
+    "oxlint": "^1.96.0"
   }
 }

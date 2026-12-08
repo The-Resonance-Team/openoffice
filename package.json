@@ -22,9 +22,9 @@
   },
   "devDependencies": {
     "husky": "^9.1.7",
-    "lint-staged": "^17.3.0",
-    "prettier": "^3.9.6",
-    "turbo": "^2.10.8",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.2",
+    "turbo": "^2.11.13",
     "typescript": "^6"
   },
   "repository": {
