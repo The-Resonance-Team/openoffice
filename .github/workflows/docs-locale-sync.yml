@@ -16,18 +16,18 @@ jobs:
       contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        uses: actions/checkout@v4.3.1
         with:
           persist-credentials: false
           fetch-depth: 0
           ref: ${{ github.ref_name }}
 
       - name: Setup Bun
-        uses: ./.github/actions/setup-bun
+        uses: $/.github/actions/setup-bun
 
       - name: Setup git committer
         id: committer
-        uses: ./.github/actions/setup-git-committer
+        uses: $/.github/actions/setup-git-committer
         with:
           opencode-app-id: ${{ vars.OPENCODE_APP_ID }}
           opencode-app-secret: ${{ secrets.OPENCODE_APP_SECRET }}

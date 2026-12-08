@@ -17,16 +17,112 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'oven-sh/setup-bun@v2.2.0'
+    '.github/workflows/close-issues.yml':
+        - 'actions/checkout@v4.3.1'
+        - 'oven-sh/setup-bun@v2.2.0'
+    '.github/workflows/close-prs.yml':
+        - 'actions/checkout@v4.3.1'
+        - 'oven-sh/setup-bun@v2.2.0'
+    '.github/workflows/compliance-close.yml':
+        - 'actions/github-script@v7.1.0'
+    '.github/workflows/containers.yml':
+        - 'actions/checkout@v4.3.1'
+        - 'docker/login-action@v3.7.0'
+        - 'docker/setup-buildx-action@v3.12.0'
+        - 'docker/setup-qemu-action@v3.7.0'
+        - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
+    '.github/workflows/deploy.yml':
+        - 'actions/checkout@v3.6.0'
+        - 'actions/setup-node@v4.4.0'
+        - 'aws-actions/configure-aws-credentials@v4.3.1'
+        - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
+    '.github/workflows/docs-locale-sync.yml':
+        - 'actions/checkout@v4.3.1'
+        - 'actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349'
+        - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
+    '.github/workflows/docs-update.yml':
+        - 'actions/checkout@v4.3.1'
+        - 'anomalyco/opencode@github-v1.2.19'
+        - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
+    '.github/workflows/duplicate-issues.yml':
+        - 'actions/checkout@v4.3.1'
+        - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
+    '.github/workflows/generate.yml':
+        - 'actions/checkout@v4.3.1'
+        - 'actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349'
+        - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
+    '.github/workflows/nix-eval.yml':
+        - 'actions/checkout@v6.0.2'
+        - 'nixbuild/nix-quick-install-action@v34'
+    '.github/workflows/nix-hashes.yml':
+        - 'actions/checkout@v4.3.1'
+        - 'actions/checkout@v6.0.2'
+        - 'actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349'
+        - 'actions/download-artifact@v4.3.0'
+        - 'actions/upload-artifact@v4.6.2'
+        - 'nixbuild/nix-quick-install-action@v34'
+    '.github/workflows/notify-discord.yml':
+        - 'sethcohen/github-releases-to-discord@v1.20.0'
     '.github/workflows/opencode.yml':
         - 'actions/checkout@v7.0.1'
         - 'anomalyco/opencode@latest'
     '.github/workflows/pr-hygiene.yml': []
+    '.github/workflows/pr-management.yml':
+        - 'actions/checkout@v4.3.1'
+        - 'actions/github-script@v8.0.0'
+        - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
+    '.github/workflows/pr-standards.yml':
+        - 'actions/github-script@v7.1.0'
+    '.github/workflows/publish-github-action.yml':
+        - 'actions/checkout@v3.6.0'
+    '.github/workflows/publish-vscode.yml':
+        - 'actions/checkout@v3.6.0'
+        - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
+    '.github/workflows/publish.yml':
+        - 'actions/cache@v4.3.0'
+        - 'actions/checkout@v3.6.0'
+        - 'actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349'
+        - 'actions/download-artifact@v4.3.0'
+        - 'actions/setup-node@v4.4.0'
+        - 'actions/upload-artifact@v4.6.2'
+        - 'apple-actions/import-codesign-certs@v2.0.0'
+        - 'azure/artifact-signing-action@v1.2.0'
+        - 'azure/login@v2.3.0'
+        - 'docker/login-action@v3.7.0'
+        - 'docker/setup-buildx-action@v3.12.0'
+        - 'docker/setup-qemu-action@v3.7.0'
+        - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
+    '.github/workflows/release-github-action.yml':
+        - 'actions/checkout@v4.3.1'
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
         - 'oven-sh/setup-bun@v2.2.0'
+    '.github/workflows/review.yml':
+        - 'actions/checkout@v4.3.1'
+        - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
     '.github/workflows/secret-scan.yml': []
+    '.github/workflows/stats.yml':
+        - 'actions/checkout@v4.3.1'
+        - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
+    '.github/workflows/storybook.yml':
+        - 'actions/checkout@v4.3.1'
+        - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
+    '.github/workflows/test.yml':
+        - 'actions/cache@v4.3.0'
+        - 'actions/checkout@v4.3.1'
+        - 'actions/setup-node@v4.4.0'
+        - 'actions/upload-artifact@v4.6.2'
+        - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
     '.github/workflows/triage.yml':
         - 'actions/github-script@v9.0.0'
+    '.github/workflows/typecheck.yml':
+        - 'actions/checkout@v4.3.1'
+        - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
+    '.github/workflows/unlock.yml':
+        - 'actions/checkout@v3.6.0'
+        - 'actions/setup-node@v4.4.0'
+        - 'aws-actions/configure-aws-credentials@v4.3.1'
+        - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
 dependencies:
     'actions/cache@668228422ae6a00e4ad889ee87cd7109ec5666a7':
         ref: 'v5.0.4'
@@ -38,21 +134,78 @@ dependencies:
         commit: 'sha1-0057852bfaa89a56745cba8c7296529d2fc39830'
         owner_id: 44036562
         repo_id: 215566462
+    'actions/cache@v4.3.0':
+        ref: 'v4.3.0'
+        commit: 'sha1-0057852bfaa89a56745cba8c7296529d2fc39830'
+        owner_id: 44036562
+        repo_id: 215566462
+    'actions/checkout@v3.6.0':
+        ref: 'v3.6.0'
+        commit: 'sha1-f43a0e5ff2bd294095638e18286ca9a3d1956744'
+        owner_id: 44036562
+        repo_id: 197814629
+    'actions/checkout@v4.3.1':
+        ref: 'v4.3.1'
+        commit: 'sha1-34e114876b0b11c390a56381ad16ebd13914f8d5'
+        owner_id: 44036562
+        repo_id: 197814629
+    'actions/checkout@v6.0.2':
+        ref: 'v6.0.2'
+        commit: 'sha1-de0fac2e4500dabe0009e67214ff5f5447ce83dd'
+        owner_id: 44036562
+        repo_id: 197814629
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
+    'actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349':
+        ref: 'v2.2.2'
+        commit: 'sha1-fee1f7d63c2ff003460e3d139729b119787bc349'
+        owner_id: 44036562
+        repo_id: 642580244
+    'actions/download-artifact@v4.3.0':
+        ref: 'v4.3.0'
+        commit: 'sha1-d3f86a106a0bac45b974a628896c90dbdf5c8093'
+        owner_id: 44036562
+        repo_id: 192626254
+    'actions/github-script@v7.1.0':
+        ref: 'v7.1.0'
+        commit: 'sha1-f28e40c7f34bde8b3046d885e986cb6290c5673b'
+        owner_id: 44036562
+        repo_id: 205262760
+    'actions/github-script@v8.0.0':
+        ref: 'v8.0.0'
+        commit: 'sha1-ed597411d8f924073f98dfc5c65a23a2325f34cd'
+        owner_id: 44036562
+        repo_id: 205262760
     'actions/github-script@v9.0.0':
         ref: 'v9.0.0'
         commit: 'sha1-3a2844b7e9c422d3c10d287c895573f7108da1b3'
         owner_id: 44036562
         repo_id: 205262760
+    'actions/setup-node@v4.4.0':
+        ref: 'v4.4.0'
+        commit: 'sha1-49933ea5288caeca8642d1e84afbd3f7d6820020'
+        owner_id: 44036562
+        repo_id: 189476904
     'actions/setup-node@v7.0.0':
         ref: 'v7.0.0'
         commit: 'sha1-820762786026740c76f36085b0efc47a31fe5020'
         owner_id: 44036562
         repo_id: 189476904
+    'actions/upload-artifact@v4.6.2':
+        ref: 'v4.6.2'
+        commit: 'sha1-ea165f8d65b6e75b540449e92b4886f43607fa02'
+        owner_id: 44036562
+        repo_id: 192625955
+    'anomalyco/opencode@github-v1.2.19':
+        ref: 'github-v1.2.19'
+        commit: 'sha1-77fc88c8ade8e5a620ebbe1197f3a572d29ae91a'
+        owner_id: 66570915
+        repo_id: 975734319
+        uses:
+            - 'actions/cache@v4'
     'anomalyco/opencode@latest':
         ref: 'latest'
         commit: 'sha1-77fc88c8ade8e5a620ebbe1197f3a572d29ae91a'
@@ -60,11 +213,28 @@ dependencies:
         repo_id: 975734319
         uses:
             - 'actions/cache@v4'
+    'apple-actions/import-codesign-certs@v2.0.0':
+        ref: 'v2.0.0'
+        commit: 'sha1-8f3fb608891dd2244cdab3d69cd68c0d37a7fe93'
+        owner_id: 60242489
+        repo_id: 235022350
     'appleboy/ssh-action@v1.2.5':
         ref: 'v1.2.5'
         commit: 'sha1-0ff4204d59e8e51228ff73bce53f80d53301dee2'
         owner_id: 21979
         repo_id: 186202082
+    'aws-actions/configure-aws-credentials@v4.3.1':
+        ref: 'v4.3.1'
+        commit: 'sha1-7474bc4690e29a8392af63c5b98e7449536d5c3a'
+        owner_id: 57468012
+        repo_id: 220391287
+    'azure/artifact-signing-action@v1.2.0':
+        ref: 'v1.2.0'
+        commit: 'sha1-b443cf8ea4124818d2ea9f043cba29fc3ec47b16'
+        owner_id: 6844498
+        repo_id: 771200572
+        uses:
+            - 'actions/cache@668228422ae6a00e4ad889ee87cd7109ec5666a7'
     'azure/artifact-signing-action@v2.0.0':
         ref: 'v2.0.0'
         commit: 'sha1-c7ab2a863ab5f9a846ddb8265964877ef296ee82'
@@ -72,23 +242,58 @@ dependencies:
         repo_id: 771200572
         uses:
             - 'actions/cache@668228422ae6a00e4ad889ee87cd7109ec5666a7'
+    'azure/login@v2.3.0':
+        ref: 'v2.3.0'
+        commit: 'sha1-a457da9ea143d694b1b9c7c869ebb04ebe844ef5'
+        owner_id: 6844498
+        repo_id: 210798615
     'docker/build-push-action@v7.4.0':
         ref: 'v7.4.0'
         commit: 'sha1-c3c9e263c25d99ce0380d002d59b67737d91b0dc'
         owner_id: 5429470
         repo_id: 241092383
+    'docker/login-action@v3.7.0':
+        ref: 'v3.7.0'
+        commit: 'sha1-c94ce9fb468520275223c153574b00df6fe4bcc9'
+        owner_id: 5429470
+        repo_id: 287743349
     'docker/login-action@v4.8.0':
         ref: 'v4.8.0'
         commit: 'sha1-8aa5831fb8d48d8f76594c7ddde61ae58019f550'
         owner_id: 5429470
         repo_id: 287743349
+    'docker/setup-buildx-action@v3.12.0':
+        ref: 'v3.12.0'
+        commit: 'sha1-8d2750c68a42422c14e847fe6c8ac0403b4cbd6f'
+        owner_id: 5429470
+        repo_id: 288485773
     'docker/setup-buildx-action@v4.4.1':
         ref: 'v4.4.1'
         commit: 'sha1-f87e5991a6d7451dcb8d9637bfbc97413f497069'
         owner_id: 5429470
         repo_id: 288485773
+    'docker/setup-qemu-action@v3.7.0':
+        ref: 'v3.7.0'
+        commit: 'sha1-c7c53464625b32c7a7e944ae62b3e17d2b600130'
+        owner_id: 5429470
+        repo_id: 288487894
+    'nixbuild/nix-quick-install-action@v34':
+        ref: 'v34'
+        commit: 'sha1-2c9db80fb984ceb1bcaa77cdda3fdf8cfba92035'
+        owner_id: 60610456
+        repo_id: 296639338
+    'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6':
+        ref: 'v2.2.0'
+        commit: 'sha1-0c5077e51419868618aeaa5fe8019c62421857d6'
+        owner_id: 108928776
+        repo_id: 512644635
     'oven-sh/setup-bun@v2.2.0':
         ref: 'v2.2.0'
         commit: 'sha1-0c5077e51419868618aeaa5fe8019c62421857d6'
         owner_id: 108928776
         repo_id: 512644635
+    'sethcohen/github-releases-to-discord@v1.20.0':
+        ref: 'v1.20.0'
+        commit: 'sha1-24d166886aee4646d448c8a389ff9e1ebcab3682'
+        owner_id: 47002293
+        repo_id: 528230104
