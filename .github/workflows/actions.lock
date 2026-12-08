@@ -58,7 +58,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349'
         - 'actions/download-artifact@v4.3.0'
-        - 'actions/upload-artifact@v4.6.2'
+        - 'actions/upload-artifact@v7.0.2'
         - 'nixbuild/nix-quick-install-action@v34'
     '.github/workflows/notify-discord.yml':
         - 'sethcohen/github-releases-to-discord@v1.20.0'
@@ -83,7 +83,7 @@ workflows:
         - 'actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349'
         - 'actions/download-artifact@v4.3.0'
         - 'actions/setup-node@v4.4.0'
-        - 'actions/upload-artifact@v4.6.2'
+        - 'actions/upload-artifact@v7.0.2'
         - 'apple-actions/import-codesign-certs@v2.0.0'
         - 'azure/artifact-signing-action@v1.2.0'
         - 'azure/login@v2.3.0'
@@ -110,7 +110,7 @@ workflows:
         - 'actions/cache@v4.3.0'
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v4.4.0'
-        - 'actions/upload-artifact@v4.6.2'
+        - 'actions/upload-artifact@v7.0.2'
         - 'oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6'
     '.github/workflows/triage.yml':
         - 'actions/github-script@v9.0.0'
@@ -178,9 +178,9 @@ dependencies:
         commit: 'sha1-820762786026740c76f36085b0efc47a31fe5020'
         owner_id: 44036562
         repo_id: 189476904
-    'actions/upload-artifact@v4.6.2':
-        ref: 'v4.6.2'
-        commit: 'sha1-ea165f8d65b6e75b540449e92b4886f43607fa02'
+    'actions/upload-artifact@v7.0.2':
+        ref: 'v7.0.2'
+        commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
     'anomalyco/opencode@github-v1.2.19':
