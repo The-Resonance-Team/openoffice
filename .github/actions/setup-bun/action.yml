@@ -6,7 +6,30 @@ description: >
 runs:
   using: composite
   steps:
+    - name: Check pinned bun
+      id: bun
+      shell: bash
+      run: |
+        want="$(sed -n 's/.*"packageManager": *"bun@\([^"]*\)".*/\1/p' package.json)"
+        if [ -z "$want" ] && [ -f .bun-version ]; then want="$(tr -d '[:space:]' < .bun-version)"; fi
+        if [ -z "$want" ]; then echo "::error::could not read a bun version"; exit 1; fi
+        bin="$HOME/.bun/bin/bun"
+        got=""
+        for _ in 1 2 3 4 5; do
+          if [ -x "$bin" ]; then got="$("$bin" --version 2>/dev/null || true)"; fi
+          [ "$got" = "$want" ] && break
+          sleep 2
+        done
+        if [ "$got" = "$want" ]; then
+          echo "$HOME/.bun/bin" >> "$GITHUB_PATH"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "bun $want already installed"
+        else
+          echo "ready=false" >> "$GITHUB_OUTPUT"
+          echo "bun $want needs install (found: ${got:-none})"
+        fi
     - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      if: steps.bun.outputs.ready != 'true'
       with:
         bun-version-file: package.json
     - run: bun install --frozen-lockfile
