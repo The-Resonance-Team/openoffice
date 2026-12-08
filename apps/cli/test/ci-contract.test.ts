@@ -3,7 +3,7 @@ import { parse } from 'bun:yaml';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-type Job = { 'timeout-minutes'?: number };
+type Job = { 'timeout-minutes'?: number; uses?: string };
 type Workflow = {
   jobs?: Record<string, Job>;
   permissions?: { contents?: string };
@@ -31,7 +31,6 @@ const EXPECTED_TIMEOUTS: Record<string, Record<string, number>> = {
   'nix-hashes.yml': { 'compute-hash': 15, 'update-hashes': 15 },
   'notify-discord.yml': { notify: 15 },
   'opencode.yml': { review: 20, comment: 20 },
-  'pr-hygiene.yml': { hygiene: 15 },
   'pr-management.yml': { 'check-duplicates': 15, 'add-contributor-label': 15 },
   'pr-standards.yml': { 'check-standards': 15, 'check-compliance': 15 },
   'publish-github-action.yml': { publish: 15 },
@@ -40,7 +39,6 @@ const EXPECTED_TIMEOUTS: Record<string, Record<string, number>> = {
   'release-github-action.yml': { release: 15 },
   'release.yml': { release: 10 },
   'review.yml': { 'check-guidelines': 15 },
-  'secret-scan.yml': { scan: 15 },
   'stats.yml': { stats: 15 },
   'storybook.yml': { build: 15 },
   'test.yml': { unit: 15, e2e: 15 },
@@ -71,7 +69,9 @@ describe('CI contract', () => {
     for (const file of workflowFiles) {
       const jobs = workflow(file).jobs ?? {};
       expect(Object.keys(jobs).length, file).toBeGreaterThan(0);
-      for (const name of Object.keys(jobs)) {
+      for (const [name, job] of Object.entries(jobs)) {
+        // Reusable workflow calls cannot carry timeout-minutes; the called workflow bounds its own jobs.
+        if (job?.uses) continue;
         expect(EXPECTED_TIMEOUTS[file]?.[name], `${file}:${name}`).toBeDefined();
       }
     }
