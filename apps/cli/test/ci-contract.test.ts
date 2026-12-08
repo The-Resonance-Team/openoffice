@@ -3,7 +3,7 @@ import { parse } from 'bun:yaml';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-type Job = { 'timeout-minutes'?: number };
+type Job = { 'timeout-minutes'?: number; uses?: string };
 type Workflow = {
   jobs?: Record<string, Job>;
   permissions?: { contents?: string };
@@ -15,19 +15,36 @@ const DIR = join(import.meta.dir, '../../../.github/workflows');
 const workflowFiles = readdirSync(DIR).filter((f) => f.endsWith('.yml'));
 
 const EXPECTED_TIMEOUTS: Record<string, Record<string, number>> = {
-  'ci.yml': {
-    typecheck: 10,
-    lint: 10,
-    unit: 15,
-    coverage: 15,
-    e2e: 20,
-    'build-web': 10,
-  },
   'build.yml': { 'build-release': 60 },
-  'release.yml': { release: 10 },
-  'opencode.yml': { review: 20, comment: 20 },
-  'triage.yml': { triage: 5 },
   'cd.yml': { 'build-push': 20, deploy: 15 },
+  'ci.yml': { typecheck: 10, lint: 10, 'build-web': 10, unit: 15, coverage: 15, e2e: 20 },
+  'close-issues.yml': { close: 15 },
+  'close-prs.yml': { close: 240 },
+  'compliance-close.yml': { 'close-non-compliant': 15 },
+  'containers.yml': { build: 15 },
+  'deploy.yml': { deploy: 15 },
+  'docs-locale-sync.yml': { 'sync-locales': 15 },
+  'docs-update.yml': { 'update-docs': 15 },
+  'duplicate-issues.yml': { 'check-duplicates': 15, 'recheck-compliance': 15 },
+  'generate.yml': { generate: 15 },
+  'nix-eval.yml': { 'nix-eval': 15 },
+  'nix-hashes.yml': { 'compute-hash': 15, 'update-hashes': 15 },
+  'notify-discord.yml': { notify: 15 },
+  'opencode.yml': { review: 20, comment: 20 },
+  'pr-management.yml': { 'check-duplicates': 15, 'add-contributor-label': 15 },
+  'pr-standards.yml': { 'check-standards': 15, 'check-compliance': 15 },
+  'publish-github-action.yml': { publish: 15 },
+  'publish-vscode.yml': { publish: 15 },
+  'publish.yml': { version: 15, 'build-cli': 15, 'sign-cli-windows': 15, 'build-electron': 15, publish: 15 },
+  'release-github-action.yml': { release: 15 },
+  'release.yml': { release: 10 },
+  'review.yml': { 'check-guidelines': 15 },
+  'stats.yml': { stats: 15 },
+  'storybook.yml': { build: 15 },
+  'test.yml': { unit: 15, e2e: 15 },
+  'triage.yml': { triage: 5 },
+  'typecheck.yml': { typecheck: 15 },
+  'unlock.yml': { unlock: 15 },
 };
 
 function raw(file: string): string {
@@ -52,7 +69,9 @@ describe('CI contract', () => {
     for (const file of workflowFiles) {
       const jobs = workflow(file).jobs ?? {};
       expect(Object.keys(jobs).length, file).toBeGreaterThan(0);
-      for (const name of Object.keys(jobs)) {
+      for (const [name, job] of Object.entries(jobs)) {
+        // Reusable workflow calls cannot carry timeout-minutes; the called workflow bounds its own jobs.
+        if (job?.uses) continue;
         expect(EXPECTED_TIMEOUTS[file]?.[name], `${file}:${name}`).toBeDefined();
       }
     }

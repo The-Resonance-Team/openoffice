@@ -6,6 +6,7 @@ on:
 
 jobs:
   check-guidelines:
+    timeout-minutes: 15
     if: |
       github.event.issue.pull_request &&
       startsWith(github.event.comment.body, '/review') &&
@@ -25,11 +26,11 @@ jobs:
           fi
 
       - name: Checkout repository
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
 
-      - uses: ./.github/actions/setup-bun
+      - uses: $/.github/actions/setup-bun
 
       - name: Install opencode
         run: curl -fsSL https://opencode.ai/install | bash

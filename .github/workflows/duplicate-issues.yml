@@ -6,6 +6,7 @@ on:
 
 jobs:
   check-duplicates:
+    timeout-minutes: 15
     if: github.event.action == 'opened'
     runs-on: blacksmith-4vcpu-ubuntu-2404
     permissions:
@@ -13,7 +14,7 @@ jobs:
       issues: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
 
@@ -33,7 +34,7 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: ./.github/actions/setup-bun
+      - uses: $/.github/actions/setup-bun
         if: steps.author.outputs.skip != 'true'
 
       - name: Install opencode
@@ -140,6 +141,7 @@ jobs:
           Remember: post at most ONE comment combining all findings. If everything is fine, post nothing."
 
   recheck-compliance:
+    timeout-minutes: 15
     if: github.event.action == 'edited' && contains(github.event.issue.labels.*.name, 'needs:compliance')
     runs-on: blacksmith-4vcpu-ubuntu-2404
     permissions:
@@ -147,7 +149,7 @@ jobs:
       issues: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
 
@@ -167,7 +169,7 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: ./.github/actions/setup-bun
+      - uses: $/.github/actions/setup-bun
         if: steps.author.outputs.skip != 'true'
 
       - name: Install opencode
