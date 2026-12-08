@@ -21,4 +21,3 @@ concurrency:
 jobs:
   hygiene:
     uses: The-Resonance-Team/.github/.github/workflows/pr-hygiene.yml@v1
-
