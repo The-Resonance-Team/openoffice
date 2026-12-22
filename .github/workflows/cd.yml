@@ -15,7 +15,7 @@ permissions:
 jobs:
   build-push:
     name: Build & Push (${{ matrix.app }})
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -59,7 +59,7 @@ jobs:
   deploy:
     name: Deploy (VPS)
     needs: build-push
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
       status: ${{ steps.deploy.outcome }}
